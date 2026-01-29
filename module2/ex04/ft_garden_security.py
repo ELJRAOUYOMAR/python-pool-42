@@ -17,6 +17,7 @@ class SecurePlant:
             name(str): name of the plant
         """
         self.name = name
+        print(f'Plant created: {self.name}')
 
     def get_height(self) -> int:
         """
@@ -24,11 +25,16 @@ class SecurePlant:
         """
         return self.__height
     
-    def set_height(self, height) -> None:
+    def set_height(self, height: int) -> None:
         """
         setter of height
         """
-        self.__height = height
+        if height >= 0:
+            self.__height = height
+            print(f'Height updated: {self.__height}cm [OK]')
+        else: 
+            print(f'\nInvalid operation attempted: height {height}cm [REJECTED]')
+            print("Security: Negative height rejected")
 
     def get_age(self) -> int:
         """
@@ -36,26 +42,23 @@ class SecurePlant:
         """
         return self.__age
     
-    def set_age(self, age) -> None:
+    def set_age(self, age: int) -> None:
         """
         getter of age
         """
-        self.__age = age
-
-    def __str__(self):
-        """
-        diplay infos of the security plant
-        """
-        if self.__height <  0 or self.__age < 0:
-            print(f"Invalid operation attempted: {'height' if self.__height < 0 else 'age' } {self.__height} [REJECTED]")
-            print(f'Security: Negative {'height' if self.__height < 0 else 'age' } rejected')
-            return
-        print(f'Plant created: {self.name}')
-        print(f'Height updated: {self.__height}cm [OK]')
-        print(f'Age updated: {self.__age}days [OK]')
-
-    def display_current_data(self):
-        return f'current plant: {self.name} ({self.__height}cm, {self.__age} days)'
-
-
+        if age >= 0:
+            self.__age = age
+            print(f'Age updated: {self.__age} days [OK]')
+        else:
+            print(f'Invalid operation attempted: height {age}cm [REJECTED]')
+            print("Security: Negative height rejected")
     
+
+plant = SecurePlant("Rose")
+# set valid values
+plant.set_height(25)
+plant.set_age(30)
+# set invalid values
+plant.set_height(-5)
+
+print(f'\nCurrent plant: {plant.name} ({plant.get_height()}cm, {plant.get_age()} days)')
