@@ -11,11 +11,7 @@ def ft_plot_area():
             print("\nprogram interepted...")
         except EOFError:
             print("\nEOF detected, Exiting gracefully.")
-            break;
+            break
         else:
             print(f'Plot area: {length * width}')
             break
-        # finally:
-        #     print("executing finally clause")
-    
-# ft_plot_area()

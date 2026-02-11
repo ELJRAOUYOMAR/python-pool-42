@@ -1,0 +1,13 @@
+asarPy==1.0.1
+Cython==3.2.2
+flake8==7.3.0
+Mako==1.3.10.dev0
+Markdown==3.10
+MarkupSafe==3.0.3
+mccabe==0.7.0
+meson==1.9.2
+packaging==25.0
+pycodestyle==2.14.0
+pyflakes==3.4.0
+setuptools==80.9.0
+wheel==0.46.1
