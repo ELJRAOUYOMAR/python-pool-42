@@ -29,3 +29,4 @@ if __name__ == "__main__":
     check_temperature('100')
     check_temperature('-50')
     print("All tests completed - program didn't crash!")
+    
